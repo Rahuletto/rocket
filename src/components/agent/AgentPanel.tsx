@@ -50,7 +50,6 @@ import {
   getEditorContext,
   flushEditorContext,
   subscribeEditorContext,
-  toWorkspaceRelativePath,
 } from "../../agent/editorContext";
 
 export default function AgentPanel() {

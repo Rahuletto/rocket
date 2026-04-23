@@ -103,6 +103,19 @@ bun run app
 | `cargo test --manifest-path src-tauri/Cargo.toml` | Run the Rust test suite |
 | `bun run bundle` | Build an Apple Silicon macOS bundle |
 
+### Linting and formatting
+
+The frontend uses [Oxlint](https://oxc.rs/docs/guide/usage/linter.html) and [Oxfmt](https://oxc.rs/docs/guide/usage/formatter.html), configured by `.oxlintrc.json` and `.oxfmtrc.json`.
+
+| Command | Purpose |
+| --- | --- |
+| `bun run lint` | Run Oxlint over the repository |
+| `bun run lint:fix` | Apply Oxlint's safe autofixes |
+| `bun run fmt` | Format files with Oxfmt |
+| `bun run fmt:check` | Check formatting without writing files |
+
+Oxlint treats correctness rules as errors and suspicious rules as warnings; formatting is checked with a 100-column print width. Run `bun run lint` and `bun run fmt:check` before opening a pull request.
+
 ## Agent composer
 
 Rocket starts `codex app-server --stdio` inside the open workspace. Tool requests that require confirmation appear directly in the transcript, and file activity is reconciled into the session review after each turn.

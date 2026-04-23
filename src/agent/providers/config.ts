@@ -31,7 +31,7 @@ function normalizeConfig(value: Partial<AgentUserConfig>): AgentUserConfig {
     ...value,
     baseUrls: {
       ...DEFAULT_AGENT_CONFIG.baseUrls,
-      ...(value.baseUrls ?? {}),
+      ...value.baseUrls,
     },
     defaultModelId: findAvailableModel(value.defaultModelId ?? "")
       ? (value.defaultModelId ?? DEFAULT_MODEL_ID)

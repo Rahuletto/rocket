@@ -7,8 +7,7 @@ import { deleteFile, deleteFolder } from "../../helpers/filesys";
 
 const Context = () => {
   // biome-ignore lint/suspicious/noExplicitAny: <explanation>
-  async function handleDelete({ id, props }: ItemParams<any, any>) {
-    id;
+  async function handleDelete({ props }: ItemParams<any, any>) {
     if (props.isFile) {
       await deleteFile(props?.path);
     } else if (props.isFolder) {

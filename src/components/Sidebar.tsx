@@ -4,7 +4,6 @@ import { useEffect, useState } from "react";
 import { FilePlus2, FolderPlus, FolderOpen } from "lucide-react";
 import { readAndSet, watch } from "../helpers/filesys";
 import { disposeListener } from "../helpers/events";
-import type { File, Folder } from "../types/File";
 import { CreateFileDialog, CreateFolderDialog } from "./CreateDir";
 import ProjectTree from "./workbench/ProjectTree";
 import { useSource } from "../provider/SourceContext";

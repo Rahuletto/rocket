@@ -75,7 +75,7 @@ export default function SearchPanel() {
     {error && <div className="search-error" role="alert">{error}</div>}
     <div className="search-results">
       {groups.map((group) => { const closed = collapsed.has(group.path); return <section className="search-group" key={group.path}>
-        <button className="search-file" onClick={() => setCollapsed((current) => { const next = new Set(current); next.has(group.path) ? next.delete(group.path) : next.add(group.path); return next; })} type="button">
+        <button className="search-file" onClick={() => setCollapsed((current) => { const next = new Set(current); if (next.has(group.path)) { next.delete(group.path); } else { next.add(group.path); } return next; })} type="button">
           {closed ? <ChevronRight size={13} /> : <ChevronDown size={13} />}<span title={group.path}>{group.path}</span><b>{group.matches.length}</b>
         </button>
         {!closed && group.matches.map((match, index) => <button className="search-match" key={`${match.lineNumber}-${match.start}-${index}`} onClick={() => openMatch(match)} title={`${match.path}:${match.lineNumber}`} type="button">

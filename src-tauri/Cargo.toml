@@ -17,7 +17,7 @@ tauri-build = { version = "2", features = [] }
 serde_json = "1.0"
 filetime = "^0.2.22"
 serde = { version = "1.0", features = ["derive"] }
-tauri = { version = "2", features = [ "protocol-asset", "macos-private-api"] }
+tauri = { version = "2.13", features = [ "protocol-asset", "macos-private-api"] }
 tauri-plugin-dialog = "2.7.1"
 notify = "5.0"
 gix = { version = "0.85.0", features = ["status"] }
